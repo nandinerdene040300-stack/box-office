@@ -7,5 +7,14 @@ type Hall = {
 };
 
 type Movie = {
-    id: number;
+  id: number;
+  title: string;
+  genres: string[];
+  genre_ids: number[];
+  poster_path: string | null;
+  backdrop_path: string | null;
+  vote_average: number;
+  release_date: number;
+  hall: string;
+  overview: string;
 };
