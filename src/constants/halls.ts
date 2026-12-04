@@ -36,7 +36,7 @@ export const HALLS = {
   },
 } satisfies Record<string, Hall>;
 
-type HallId = keyof typeof HALLS;
+export type HallId = keyof typeof HALLS;
 
 export const hallIds = Object.keys(HALLS) as HallId[];
 

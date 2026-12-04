@@ -17,4 +17,5 @@ type Movie = {
   release_date: number;
   hall: string;
   overview: string;
+  time: string;
 };

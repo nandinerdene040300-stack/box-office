@@ -1,10 +1,8 @@
 import { getNowPlayingMovies } from "@/src/libs/tmdb";
 import { HeroSection } from "../components/home/HeroSection";
 import { Header } from "../components/layout/Header";
-import NowShowing from "../components/home/NowShowing";
-import HallFilter from "../components/home/HallFilter";
-import { MovieSearch } from "../components/home/MovieSearch";
-import { MovieFeed } from "../components/movies/MovieFeed";
+import { Lineup } from "../components/home/LineUp";
+import { Footer } from "../components/layout/Footer";
 
 export default async function page() {
   const movies = await getNowPlayingMovies();
@@ -13,13 +11,11 @@ export default async function page() {
   return (
     <div>
       <Header />
-      <HeroSection movie={movies[0]}/>
-      <div className="flex justify-between">
-        <NowShowing movieCount={20} />
-        <MovieSearch />
+      <HeroSection movie={movies[0]} />
+      <div>
+        <Lineup movies={movies}/>
       </div>
-      <HallFilter />
-      <MovieFeed />
+      <Footer/>
     </div>
   );
 }
