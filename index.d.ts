@@ -18,4 +18,5 @@ type Movie = {
   hall: string;
   overview: string;
   time: string;
+  runtime: number;
 };

@@ -1,6 +1,8 @@
 import { GENRES } from "@/src/constants/genres";
 import { getNowPlayingMovies } from "@/src/libs/tmdb";
 import { Star, Clock } from "lucide-react";
+import Link from "next/link";
+
 async function MoviesContent() {
   const movies = await getNowPlayingMovies();
 }
@@ -10,12 +12,12 @@ type MovieCardProps = {
 
 export const MovieCard = ({ movie }: MovieCardProps) => {
   return (
-    <div className="hover:border border-white rounded-xl">
+    <Link href={`/movies/${movie.id}`} className="hover:border border-white rounded-xl">
       <div className="min-w-0 h-full rounded-xl group border border-[#525252] ">
         <div className="relative">
           <img
             src={`https://image.tmdb.org/t/p/w500${movie.poster_path}`}
-            alt="{movie.title}"
+            alt={movie.title}
             className="w-full rounded-t-xl overflow-hidden transition-transform duration-400 group-hover:scale-105  "
           />
           <p className="flex items-center gap-1 text-xs absolute bottom-1 px-3">
@@ -37,6 +39,6 @@ export const MovieCard = ({ movie }: MovieCardProps) => {
           <Clock size={12} /> Daily ·{movie.time}
         </p>
       </div>
-    </div>
+    </Link>
   );
 };
