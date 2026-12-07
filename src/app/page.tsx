@@ -2,7 +2,6 @@ import { getNowPlayingMovies } from "@/src/libs/tmdb";
 import { HeroSection } from "../components/home/HeroSection";
 import { Header } from "../components/layout/Header";
 import { Lineup } from "../components/home/LineUp";
-import { Footer } from "../components/layout/Footer";
 
 export default async function page() {
   const movies = await getNowPlayingMovies();
@@ -15,7 +14,6 @@ export default async function page() {
       <div>
         <Lineup movies={movies}/>
       </div>
-      <Footer/>
     </div>
   );
 }

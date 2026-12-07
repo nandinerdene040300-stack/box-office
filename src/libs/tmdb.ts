@@ -44,5 +44,6 @@ export const getMovieById = async (id: string) => {
   return {
     ...movie,
     genres: movie.genres.map((genre) => genre.name),
+    
   };
 };

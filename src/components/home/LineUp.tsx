@@ -35,7 +35,7 @@ return matchHall && matchSearch;
           <MovieCard key={movie.id} movie={movie} />
         ))
       ) : (
-       <div className="w-[408px] h-[240px] border border-dashed rounded-[8px] border-[#383838] flex flex-col justify-center items-center">
+       <div className="w-102 h-60 border border-dashed rounded-[8px] border-[#383838] flex flex-col justify-center items-center">
         <p className="font-semibold text-lg">No movies found</p>
         <p className="text-base text-[#A1A1A1]">Try a different title or hall.</p>
         <button onClick={() => { setSearch(""); setHall("All halls");}} className="text-base font-semibold hover:underline">Clear filters</button>

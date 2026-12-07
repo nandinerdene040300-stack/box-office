@@ -1,12 +1,15 @@
 "use client";
 import { useState } from "react";
-import { SHOWTIMES } from "@/src/constants/halls";
 
-export const TimeSelector = () => {
-const [selectedTime, setSelectedTime] = useState(SHOWTIMES[0])
+type TimeSelectorProps = {
+  time: string;
+}
+
+export const TimeSelector = ({time}: TimeSelectorProps) => {
+const [selectedTime, setSelectedTime] = useState(time)
   return (
-    <div>{SHOWTIMES.map((time) => (
+    <div>
       <button onClick={() => setSelectedTime(time)} >{time}</button>
-    ))}</div>
+    </div>
   )
 }
