@@ -40,10 +40,15 @@ export const getMovieById = async (id: string) => {
   const movie = await requestMovieData<{
     genres: { id: number; name: string }[];
   } & Movie>(id);
+  const nowPlayingMovies = await getNowPlayingMovies();
+const scheduledMovie = nowPlayingMovies.find(
+  (item) => item.id === Number(id)
+);
 
   return {
     ...movie,
     genres: movie.genres.map((genre) => genre.name),
-    
+      hall: scheduledMovie?.hall,
+  time: scheduledMovie?.time,
   };
 };

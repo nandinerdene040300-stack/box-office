@@ -1,12 +1,18 @@
 "use client";
-import { useState } from "react";
+
 import { Button } from "@base-ui/react";
 import { addDays, isToday, isTomorrow } from "date-fns";
-import { ArrowLeft, TypeOutline } from "lucide-react";
 import { format } from "date-fns";
 
-export const DateSelector = () => {
-  const [selectedDate, setSelectedDate] = useState(new Date());
+type Props = {
+  selectedDate: Date;
+  onDateChange: (date: Date) => void;
+};
+
+export const DateSelector = ({
+  selectedDate,
+  onDateChange,
+}: Props) => {
   const today = new Date();
   const dates = Array.from({ length: 7 }, (_, index) => addDays(today, index));
   return (
@@ -33,7 +39,7 @@ export const DateSelector = () => {
           return (
             <Button
               key={format(date, "yyyy-MM-dd")}
-              onClick={() => setSelectedDate(date)}
+              onClick={() => onDateChange(date)}
               className={`w-24 h-16 border border-[#525252] rounded-[14px] text-[10px] font-medium ${
                 isSelected
                   ? "bg-white text-black hover:bg-gray-200"

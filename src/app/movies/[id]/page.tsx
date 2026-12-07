@@ -1,21 +1,20 @@
 import { Header } from "@/src/components/layout/Header";
-import { DateSelector } from "@/src/components/movie-details/DateSelector";
+import { BookingSelectors } from "@/src/components/movie-details/BookingSelectors";
 import PageHeroSection from "@/src/components/movie-details/PageHeroSection";
-import { TimeSelector}  from "@/src/components/movie-details/TimeSelector";
-
+import { getMovieById } from "@/src/libs/tmdb";
 
 type Props = {
   params: Promise<{ id: string }>;
 };
 
 export default async function Page({ params }: Props) {
-   
+     const { id } = await params;
+  const movie = await getMovieById(id);
   return (
     <>
       <Header />
       <PageHeroSection params={params} />
-      <DateSelector />
-      <TimeSelector />
+  <BookingSelectors time={movie.time}/>
     </>
   );
 }

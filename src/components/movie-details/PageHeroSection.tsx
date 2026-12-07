@@ -24,7 +24,7 @@ export default async function PageHeroSection({ params }: Props) {
 
         <button
           type="button"
-          className="absolute top-5 text-[#9F9FA9] text-xs flex items-center gap-2 "
+          className="absolute top-5 text-[#9F9FA9] text-xs flex items-center gap-2 hover:text-white"
         >
           <ArrowLeft className="size-3" /> Back to movies
         </button>
