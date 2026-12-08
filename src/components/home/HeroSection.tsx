@@ -1,5 +1,6 @@
 import { Armchair, ArrowRight, CalendarDays, Minus, Star } from "lucide-react";
 import { GENRES } from "@/src/constants/genres";
+import Link from "next/link";
 
 export const HeroSection = ({ movie }: { movie: any }) => {
   return (
@@ -18,21 +19,21 @@ export const HeroSection = ({ movie }: { movie: any }) => {
         </div>
         <p className="text-[#D4D4D8] text-xs pt-8 max-w-lg leading-7">{movie.overview}</p>
         <div className="flex gap-3 flex-wrap mt-8">
-          <button
+          <Link href={`/movies/${movie.id}`}
             type="button"
             className="bg-[#82181A] rounded-[10px] py-3.75 px-7.25 flex gap-1.5 items-center hover:bg-[#460809]"
           >
             <Armchair size={16} />
             <span>Get tickets</span>
             <ArrowRight size={16} />
-          </button>
-          <button
-            type="button"
-            className="text-sm flex items-center gap-1.5 border py-3.75 px-2.5 rounded-[10px] hover:bg-[#242220]"
+          </Link>
+     
+          <a href="#lineup"
+            className="text-sm flex items-center gap-1.5 border py-3.75 px-2.5 rounded-[10px] scroll-smooth hover:bg-[#242220]"
           >
             <CalendarDays size={12} />
             <span>Browse lineup</span>
-          </button>
+          </a>
         </div>
       </div>
     </div>

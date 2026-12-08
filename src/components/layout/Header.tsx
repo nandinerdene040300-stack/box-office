@@ -1,17 +1,18 @@
 import { ThemeToggle } from "../ThemeToggle";
 import { Clapperboard } from "lucide-react";
+import Link from "next/link";
 
 export const Header = () => {
   return (
     <div className="w-full h-16.25 sticky flex justify-between items-center top-0 z-40 border-b border-[#525252] mb-6 bg-background/80 backdrop-blur-xl">
-      <div className="flex justify-center gap-2">
+      <div className="flex items-center gap-2">
         <div className="size-9.5 bg-[#9F0712] rounded-xl flex justify-center items-center">
           <Clapperboard className="text-white" />
         </div>
         <div className="font-bold text-2xl">Box Office</div>
       </div>
-      <div className="flex">
-        <button type="button">Now showing</button>
+      <div className="flex items-center">
+        <Link href="/" className="text-sm">Now showing</Link>
         <ThemeToggle />
       </div>
     </div>

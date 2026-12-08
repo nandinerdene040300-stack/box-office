@@ -1,7 +1,7 @@
 "use client";
 
 import { Button } from "@base-ui/react";
-import { addDays, isToday, isTomorrow } from "date-fns";
+import { addDays, isToday, isTomorrow, startOfDay } from "date-fns";
 import { format } from "date-fns";
 
 type Props = {
@@ -9,16 +9,13 @@ type Props = {
   onDateChange: (date: Date) => void;
 };
 
-export const DateSelector = ({
-  selectedDate,
-  onDateChange,
-}: Props) => {
-  const today = new Date();
+export const DateSelector = ({ selectedDate, onDateChange }: Props) => {
+  const today = startOfDay( new Date());
   const dates = Array.from({ length: 7 }, (_, index) => addDays(today, index));
   return (
     <div>
       <div className="flex justify-between">
-        <div className="flex gap-3 mb-6">
+        <div className="flex items-center gap-3 mb-6">
           <div className="size-8 rounded-full bg-[#E5E5E51A] flex justify-center items-center text-xs font-semibold">
             01
           </div>
@@ -45,10 +42,10 @@ export const DateSelector = ({
                   ? "bg-white text-black hover:bg-gray-200"
                   : "bg-transparent text-white border-gray-700 hover:bg-white/10"
               }`}
-              >
-                {dayName}
+            >
+              {dayName}
               <span className="text-sm font-medium flex justify-center gap-1.5">
-              {format(date, "MMM dd")}
+                {format(date, "MMM dd")}
               </span>
             </Button>
           );

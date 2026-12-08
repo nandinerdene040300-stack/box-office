@@ -1,5 +1,4 @@
 import { getMovieById } from "@/src/libs/tmdb";
-import { Button } from "@base-ui/react";
 import { Star, Clock, ArrowLeft } from "lucide-react";
 import Link from "next/link";
 
@@ -12,22 +11,23 @@ export default async function PageHeroSection({ params }: Props) {
   const movie = await getMovieById(id);
 
   return (
-    <Link href="/" className=" bg-[#09090B] text-white">
+    <div className=" bg-[#09090B] text-white">
       <div className="relative overflow-hidden bg-zinc-950">
         <img
           src={`https://image.tmdb.org/t/p/original${movie.backdrop_path}`}
           alt={movie.title}
-          className="object-cover opacity-25" sizes="100vw"
+          className="object-cover opacity-25 w-full"
+          sizes="100vw"
         />
 
-        <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 to-transparent" />
+        <div className="absolute inset-0 bg-linear-to-t from-zinc-950 to-transparent" />
 
-        <button
-          type="button"
-          className="absolute top-5 text-[#9F9FA9] text-xs flex items-center gap-2 hover:text-white"
+        <Link
+          href="/"
+          className="absolute top-5 z-10 text-[#9F9FA9] text-xs flex items-center gap-2 hover:text-white"
         >
           <ArrowLeft className="size-3" /> Back to movies
-        </button>
+        </Link>
 
         <div className="absolute inset-0 flex items-center ">
           <div className="flex gap-8 items-center">
@@ -61,6 +61,6 @@ export default async function PageHeroSection({ params }: Props) {
           </div>
         </div>
       </div>
-    </Link>
+    </div>
   );
 }

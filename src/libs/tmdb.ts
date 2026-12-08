@@ -7,8 +7,8 @@ export const requestMovieData = cache(async <T>(path: string): Promise<T> => {
     const apiKey = process.env.TMDB_API_KEY;
 
     if (!apiKey) {
-    throw new Error("TMDB_API_KEY is missing in environment variables");
-  }
+      throw new Error("TMDB_API_KEY is missing in environment variables");
+    }
 
     const response = await fetch(
       `https://api.themoviedb.org/3/movie/${path}?api_key=${apiKey}`,
@@ -37,18 +37,20 @@ export const getNowPlayingMovies = async () => {
   }));
 };
 export const getMovieById = async (id: string) => {
-  const movie = await requestMovieData<{
-    genres: { id: number; name: string }[];
-  } & Movie>(id);
+  const movie = await requestMovieData<
+    {
+      genres: { id: number; name: string }[];
+    } & Movie
+  >(id);
   const nowPlayingMovies = await getNowPlayingMovies();
-const scheduledMovie = nowPlayingMovies.find(
-  (item) => item.id === Number(id)
-);
+  const scheduledMovie = nowPlayingMovies.find(
+    (item) => item.id === Number(id),
+  );
 
   return {
     ...movie,
     genres: movie.genres.map((genre) => genre.name),
-      hall: scheduledMovie?.hall,
-  time: scheduledMovie?.time,
+    hall: scheduledMovie?.hall,
+    time: scheduledMovie?.time,
   };
 };
