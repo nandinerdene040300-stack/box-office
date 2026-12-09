@@ -1,14 +1,18 @@
-import { getMovieById } from "@/src/libs/tmdb";
+"use client";
+
 import { Star, Clock, ArrowLeft } from "lucide-react";
+import { TrailerDetail } from "./TrailerDetail";
 import Link from "next/link";
 
-type Props = {
-  params: Promise<{ id: string }>;
-};
-
-export default async function PageHeroSection({ params }: Props) {
-  const { id } = await params;
-  const movie = await getMovieById(id);
+export default function PageHeroSection({ movie }: { movie: Movie }) {
+  const actors = movie?.credits?.cast
+    ?.slice(0, 5)
+    .map((actor: any) => actor.name)
+    .join(" • ");
+  console.log(movie);
+  const trailer = movie?.videos?.results?.find(
+    (v) => v.type === "Trailer" && v.site === "YouTube",
+  );
 
   return (
     <div className=" bg-[#09090B] text-white">
@@ -51,12 +55,19 @@ export default async function PageHeroSection({ params }: Props) {
                   {movie.runtime} min
                 </span>
 
-                <span className="">{movie.genres.join(" • ")}</span>
+                <span>{movie.genres.join(" • ")}</span>
               </div>
 
               <p className="text-[#D4D4D8] mt-5 leading-7 text-sm">
                 {movie.overview}
               </p>
+              {actors && (
+                <p className="text-[#9F9FA9] text-xs flex gap-1.5 pt-5 pb-5">
+                  <span className="text-xs font-semibold text-white">Starring</span>
+                  {actors}
+                </p>
+              )}
+              <TrailerDetail videoKey={trailer?.key} title={movie.title} />
             </div>
           </div>
         </div>

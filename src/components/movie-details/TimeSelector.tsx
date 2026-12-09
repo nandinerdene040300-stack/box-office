@@ -6,10 +6,12 @@ import { isToday } from "date-fns";
 type Props = {
   time: string | undefined;
   selectedDate: Date;
+  onTimeChange: (time: string) => void;
 };
 
-export const TimeSelector = ({ time, selectedDate }: Props) => {
+export const TimeSelector = ({ time, selectedDate, onTimeChange }: Props) => {
   if (!time) return null;
+
 
   const [hours, minutes] = time.split(":").map(Number);
   const now = new Date();
@@ -24,6 +26,7 @@ export const TimeSelector = ({ time, selectedDate }: Props) => {
       <Button
         variant="outline"
         disabled={isStarted}
+        onClick={() => onTimeChange(time)}
         className="flex gap-2"
       >
         {time}

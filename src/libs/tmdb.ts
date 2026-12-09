@@ -2,26 +2,28 @@ import { cache } from "react";
 import { hallIds, SHOWTIMES } from "@/src/constants/halls";
 import { GENRES } from "../constants/genres";
 
-export const requestMovieData = cache(async <T>(path: string): Promise<T> => {
-  try {
-    const apiKey = process.env.TMDB_API_KEY;
+export const requestMovieData = cache(
+  async <T>(path: string, creditsAndVideos: string = ""): Promise<T> => {
+    try {
+      const apiKey = process.env.TMDB_API_KEY;
 
-    if (!apiKey) {
-      throw new Error("TMDB_API_KEY is missing in environment variables");
+      if (!apiKey) {
+        throw new Error("TMDB_API_KEY is missing in environment variables");
+      }
+
+      const response = await fetch(
+        `https://api.themoviedb.org/3/movie/${path}?api_key=${apiKey}${creditsAndVideos}`,
+        { next: { revalidate: 3600 } },
+      );
+
+      const result = await response.json();
+
+      return result;
+    } catch (error) {
+      throw new Error("Failed to fetch movie data");
     }
-
-    const response = await fetch(
-      `https://api.themoviedb.org/3/movie/${path}?api_key=${apiKey}`,
-      { next: { revalidate: 3600 } },
-    );
-
-    const result = await response.json();
-
-    return result;
-  } catch (error) {
-    throw new Error("Failed to fetch movie data");
-  }
-});
+  },
+);
 const getSlot = (index: number) => ({
   hall: hallIds[index % hallIds.length],
   time: SHOWTIMES[Math.floor(index / hallIds.length)],
@@ -41,16 +43,7 @@ export const getMovieById = async (id: string) => {
     {
       genres: { id: number; name: string }[];
     } & Movie
-  >(id);
-  const nowPlayingMovies = await getNowPlayingMovies();
-  const scheduledMovie = nowPlayingMovies.find(
-    (item) => item.id === Number(id),
-  );
+  >(id, "&append_to_response=videos,credits");
 
-  return {
-    ...movie,
-    genres: movie.genres.map((genre) => genre.name),
-    hall: scheduledMovie?.hall,
-    time: scheduledMovie?.time,
-  };
+  return movie;
 };

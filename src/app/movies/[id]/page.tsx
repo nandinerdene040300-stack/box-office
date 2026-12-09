@@ -1,21 +1,36 @@
 import { Header } from "@/src/components/layout/Header";
 import { BookingSelectors } from "@/src/components/movie-details/BookingSelectors";
 import PageHeroSection from "@/src/components/movie-details/PageHeroSection";
+import { YourSelection } from "@/src/components/movie-details/YourSelection";
 import { HallId } from "@/src/constants/halls";
-import { getMovieById } from "@/src/libs/tmdb";
+import { getMovieById, getNowPlayingMovies } from "@/src/libs/tmdb";
+import { notFound } from "next/navigation";
 
 type Props = {
   params: Promise<{ id: string }>;
 };
 
+export const instant = false;
+
 export default async function Page({ params }: Props) {
   const { id } = await params;
-  const movie = await getMovieById(id);
+  const movieDetail = await getMovieById(id);
+  const movies = await getNowPlayingMovies();
+
+  const foundMovie = movies.find((movie) => movie.id === Number(id));
+
+  if (!foundMovie) {
+    notFound();
+  }
+
   return (
     <>
       <Header />
-      <PageHeroSection params={params} />
-      <BookingSelectors time={movie.time} hall={movie.hall as HallId} />
+      <PageHeroSection movie={movieDetail} />
+      <BookingSelectors
+        time={foundMovie.time}
+        hall={foundMovie.hall as HallId}
+      />
     </>
   );
 }

@@ -19,4 +19,10 @@ type Movie = {
   overview: string;
   time: string;
   runtime: number;
+  credits?: {
+    cast: { id: number; name: string }[];
+  };
+  videos?: {
+    results: { key: string; type: string; site: string }[];
+  };
 };

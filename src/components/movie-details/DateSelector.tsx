@@ -10,7 +10,7 @@ type Props = {
 };
 
 export const DateSelector = ({ selectedDate, onDateChange }: Props) => {
-  const today = startOfDay( new Date());
+  const today = startOfDay(new Date());
   const dates = Array.from({ length: 7 }, (_, index) => addDays(today, index));
   return (
     <div>
