@@ -9,7 +9,10 @@ type Hall = {
 type Movie = {
   id: number;
   title: string;
-  genres: string[];
+  genres: {
+     id: number;
+  name: string;
+  }[];
   genre_ids: number[];
   poster_path: string | null;
   backdrop_path: string | null;

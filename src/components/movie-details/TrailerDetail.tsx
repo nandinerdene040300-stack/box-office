@@ -29,7 +29,7 @@ export const TrailerDetail = ({ videoKey, title }: Props) => {
       <PopoverTrigger className="flex border px-2.5 py-1.5 rounded-lg items-center gap-1.5 text-sm font-medium">
         <Play size={16}/> Watch trailer
       </PopoverTrigger>
-      <PopoverContent className=" border-white">
+      <PopoverContent className="border-white ">
         <iframe
           className="aspect-video w-full rounded-lg"
           src={`https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoKey)}`}

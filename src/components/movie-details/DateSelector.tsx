@@ -16,7 +16,7 @@ export const DateSelector = ({ selectedDate, onDateChange }: Props) => {
     <div>
       <div className="flex justify-between">
         <div className="flex items-center gap-3 mb-6">
-          <div className="size-8 rounded-full bg-[#E5E5E51A] flex justify-center items-center text-xs font-semibold">
+          <div className="size-8 rounded-full bg-primary/10 dark:bg-[#E5E5E51A] flex justify-center items-center text-xs font-semibold">
             01
           </div>
           <div className="text-xl font-semibold ">Pick your moment</div>
@@ -37,10 +37,10 @@ export const DateSelector = ({ selectedDate, onDateChange }: Props) => {
             <Button
               key={format(date, "yyyy-MM-dd")}
               onClick={() => onDateChange(date)}
-              className={`w-24 h-16 border border-[#525252] rounded-[14px] text-[10px] font-medium ${
+              className={`w-24 h-16 border border-[#525252] dark:border-[#525252] rounded-[14px] text-[10px] font-medium ${
                 isSelected
-                  ? "bg-white text-black hover:bg-gray-200"
-                  : "bg-transparent text-white border-gray-700 hover:bg-white/10"
+                  ? " bg-black text-white dark:bg-white dark:text-black dark:hover:bg-gray-200"
+                  : "text-black hover:bg-gray-100 dark:bg-transparent dark:text-white border-gray-700 dark:hover:bg-white/10"
               }`}
             >
               {dayName}

@@ -7,41 +7,55 @@ import { ScreenSeats } from "./seats/ScreenSeats";
 import { HallId } from "@/src/constants/halls";
 import { YourSelection } from "./YourSelection";
 import { Armchair } from "lucide-react";
+import { FindingSeats } from "./FindingSeats";
 
 export type BookingSelectorProps = {
   time: string | undefined;
   hall: HallId;
-    selectedSeats: string[];
-  setSelectedSeats: React.Dispatch<React.SetStateAction<string[]>>;
-  
 };
 
 export const BookingSelectors = (props: BookingSelectorProps) => {
   const [selectedDate, setSelectedDate] = useState<Date>(new Date());
   const [selectedTime, setSelectedTime] = useState<string | undefined>();
   const [selectedSeats, setSelectedSeats] = useState<string[]>([]);
+  const [isFinding, setIsFinding] = useState(false)
   return (
-    <>
+   <div className="px-10 py-12">
       <DateSelector
         selectedDate={selectedDate}
         onDateChange={(date) => {
           setSelectedDate(date);
           setSelectedTime(undefined);
+          setIsFinding(true)
         }}
       />
 
       <TimeSelector
         time={props.time}
         selectedDate={selectedDate}
-        onTimeChange={setSelectedTime}
+        onTimeChange={(time) => {
+          setSelectedTime(time)
+          setIsFinding(true)
+          setTimeout(() => {
+             setIsFinding(false)
+          }, 1000);
+        }}
+        
       />
-      <div className="flex items-center">
+
+      <div className="flex items-center gap-8">
         {selectedDate && selectedTime ? (
-          <ScreenSeats {...props}
-            selectedSeats={selectedSeats}
-  setSelectedSeats={setSelectedSeats} />
+          isFinding ? (
+          <FindingSeats/> ) : (
+
+            <ScreenSeats
+              {...props}
+              selectedSeats={selectedSeats}
+              setSelectedSeats={setSelectedSeats}
+            />
+          )
         ) : (
-          <div className="border-dashed border border-[#383838] rounded-[8px] py-[101px] px-4 flex flex-col items-center">
+          <div className="border-dashed border w-full border-[#383838] rounded-[8px] py-25.25 px-4 flex flex-col items-center gap-2">
             <Armchair size={32} />
             <p className="font-semibold text-base">
               First, choose your showtime.
@@ -58,6 +72,6 @@ export const BookingSelectors = (props: BookingSelectorProps) => {
           time={selectedTime}
         />
       </div>
-    </>
+    </div>
   );
 };

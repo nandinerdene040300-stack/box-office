@@ -1,7 +1,6 @@
 import { Header } from "@/src/components/layout/Header";
 import { BookingSelectors } from "@/src/components/movie-details/BookingSelectors";
 import PageHeroSection from "@/src/components/movie-details/PageHeroSection";
-import { YourSelection } from "@/src/components/movie-details/YourSelection";
 import { HallId } from "@/src/constants/halls";
 import { getMovieById, getNowPlayingMovies } from "@/src/libs/tmdb";
 import { notFound } from "next/navigation";

@@ -10,7 +10,7 @@ const geist = Geist({subsets:['latin'],variable:'--font-sans'});
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" suppressHydrationWarning className={cn("h-full px-10", "font-sans", geist.variable)}>
+    <html lang="en" suppressHydrationWarning className={cn("h-full", "font-sans", geist.variable)}>
       <body className="min-h-screen">
 
         <ThemeProvider>{children}</ThemeProvider>

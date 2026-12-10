@@ -22,7 +22,7 @@ export const TimeSelector = ({ time, selectedDate, onTimeChange }: Props) => {
       (hours === now.getHours() && minutes <= now.getMinutes()));
 
   return (
-    <div className="py-8 text-white">
+    <div className="py-8 dark:text-white">
       <Button
         variant="outline"
         disabled={isStarted}

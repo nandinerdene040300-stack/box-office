@@ -22,7 +22,7 @@ const matchSearch = movie.title.toLowerCase().includes(search.toLowerCase());
 return matchHall && matchSearch;
   })
   return (
-    <section id="lineup" className="mx-auto max-w-7xl scroll-mt-24 py-12">
+    <section id="lineup" className="mx-auto max-w-7xl scroll-mt-24 py-12 px-10">
      <div className="flex mb-8 flex-wrap justify-between">
        <div>
         <NowShowing movieCount={visible.length} />

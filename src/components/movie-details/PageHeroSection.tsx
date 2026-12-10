@@ -15,13 +15,14 @@ export default function PageHeroSection({ movie }: { movie: Movie }) {
   );
 
   return (
-    <div className=" bg-[#09090B] text-white">
+    <div className=" bg-[#09090B] text-white px-10">
       <div className="relative overflow-hidden bg-zinc-950">
         <img
           src={`https://image.tmdb.org/t/p/original${movie.backdrop_path}`}
           alt={movie.title}
-          className="object-cover opacity-25 w-full"
-          sizes="100vw"
+
+          className="opacity-25"
+
         />
 
         <div className="absolute inset-0 bg-linear-to-t from-zinc-950 to-transparent" />
@@ -34,12 +35,13 @@ export default function PageHeroSection({ movie }: { movie: Movie }) {
         </Link>
 
         <div className="absolute inset-0 flex items-center ">
-          <div className="flex gap-8 items-center">
+          <div className="flex gap-8 items-center ">
             <img
               src={`https://image.tmdb.org/t/p/w500${movie.poster_path}`}
               alt={movie.title}
               className="w-44 rounded-xl shadow-2xl"
-            />
+              />
+              </div>
 
             <div className="max-w-2xl">
               <h1 className="text-[60px] font-black">{movie.title}</h1>
@@ -55,7 +57,7 @@ export default function PageHeroSection({ movie }: { movie: Movie }) {
                   {movie.runtime} min
                 </span>
 
-                <span>{movie.genres.join(" • ")}</span>
+                <span>{movie.genres.map((genre) => genre.name).join(" · ")}</span>
               </div>
 
               <p className="text-[#D4D4D8] mt-5 leading-7 text-sm">
@@ -71,7 +73,6 @@ export default function PageHeroSection({ movie }: { movie: Movie }) {
             </div>
           </div>
         </div>
-      </div>
     </div>
   );
 }

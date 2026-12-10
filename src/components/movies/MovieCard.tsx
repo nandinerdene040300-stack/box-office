@@ -13,7 +13,7 @@ type MovieCardProps = {
 export const MovieCard = ({ movie }: MovieCardProps) => {
   return (
     <Link href={`/movies/${movie.id}`} className="shadow-md hover:shadow-xl  overflow-hidden transition-all duration-700 ease-in-out hover:border border-white rounded-xl">
-      <div className="min-w-0 h-full rounded-xl group border border-[#525252] ">
+      <div className="min-w-0 h-full rounded-xl group border border-[#525252]">
         <div className="relative">
           <img
             src={`https://image.tmdb.org/t/p/w500${movie.poster_path}`}

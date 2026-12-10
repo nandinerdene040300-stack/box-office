@@ -32,18 +32,18 @@ export const YourSelection = ({
   }).format(selectedDate);
 
   return (
-    <div className="bg-[#171717] w-[300px] h-full border border-[#383838] rounded-3xl p-8 text-white">
+    <div className="text-black dark:bg-[#171717] w-75 h-full border border-[#383838] rounded-3xl p-8 dark:text-white">
       <div className="flex items-center gap-3 text-sm font-semibold">
         <Armchair size={18}/>
         Your selection
       </div>
 
-      <p className="text-[#A1A1A1] mt-5 text-sm">
-        {date} · {time} · Hall {hall}
+      <p className="text-muted-foreground mt-5 text-sm">
+        {date} · {time || "Choose a showtime"} · Hall {hall}
       </p>
 
       {selectedSeats.length === 0 ? (
-        <p className="text-[#A1A1A1] mt-5 text-sm">
+        <p className="text-muted-foreground mt-5 text-sm">
           Your perfect seats are waiting.
         </p>
       ) : (
@@ -55,7 +55,7 @@ export const YourSelection = ({
             return (
               <div
                 key={seat}
-                className="border border-[#525252] rounded-xl px-4 py-3"
+                className="border border-[#525252] rounded-xl px-3 py-2.25 text-xs"
               >
                 {seat} · ₮ {price.toLocaleString()}
               </div>
@@ -65,7 +65,7 @@ export const YourSelection = ({
       )}
 
       <div className="border-t border-[#383838] mt-5 pt-8 flex justify-between items-center">
-        <p className="text-[#A1A1A1] text-sm ">
+        <p className="text-muted-foreground text-sm ">
           {selectedSeats.length} seats
         </p>
 
@@ -76,12 +76,12 @@ export const YourSelection = ({
 
       <Button
         disabled={selectedSeats.length === 0}
-        className="w-full mt-5 text-sm py-4 px-25"
+        className="w-full mt-5 text-sm py-4 px-25 text-white dark:text-black"
       >
         Continue <ArrowRight className="ml-2" />
       </Button>
 
-      <p className="text-center text-[#A1A1A1] mt-5 text-[10px]">
+      <p className="text-center text-muted-foreground mt-5 text-[10px]">
         Seats are reserved when you confirm your booking.
       </p>
     </div>

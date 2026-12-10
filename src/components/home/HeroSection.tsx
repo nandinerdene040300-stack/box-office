@@ -15,7 +15,7 @@ export const HeroSection = ({ movie }: { movie: any }) => {
         <p className="font-semibold text-xs mb-6 gap-2 flex items-center"><Minus className="text-red-800"/>FEATURED SCREENING</p>
         <h1 className="max-w-2xl text-5xl font-black tracking-tighter sm:text-7xl leading-none ">{movie.title}</h1>
         <div className="flex items-center text-sm gap-3 text-[#D4D4D8] pt-5">
-          <Star size={12}/><span>{movie.vote_average}</span><span>|</span><span>{movie.genre_ids.map((id: number) => GENRES[id]).join(" · ")}</span>
+          <Star size={12}/><span>{movie.vote_average.toFixed(1)}</span><span>|</span><span>{movie.genre_ids.map((id: number) => GENRES[id]).join(" · ")}</span>
         </div>
         <p className="text-[#D4D4D8] text-xs pt-8 max-w-lg leading-7">{movie.overview}</p>
         <div className="flex gap-3 flex-wrap mt-8">

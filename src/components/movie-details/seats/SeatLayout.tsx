@@ -9,7 +9,7 @@ type Props = {
 
 export const SeatLayout = ({ hall, selectedSeats, onSeatClick }: Props) => {
   return (
-    <div className="space-y-3 bg-[#171717] border border-[#525252] rounded-4xl flex flex-col justify-center items-center gap-3 px-4 py-10">
+    <div className="space-y-3 dark:bg-[#171717] border dark:border-[#525252] rounded-4xl flex flex-col justify-center items-center gap-3 px-4 py-10">
       <div className="mx-auto mb-10 w-4/5 pt-10">
         <div className="h-8 rounded-t-full border-t-2 border-primary/60 bg-linear-to-b from-primary/10 to-transparent">
           <p className="text-center text-xs tracking-widest text-muted-foreground pt-4">
@@ -27,12 +27,13 @@ export const SeatLayout = ({ hall, selectedSeats, onSeatClick }: Props) => {
               hall.vipRows.includes(rowLabel) ? "bg-[#F59E0B]/15" : ""
             }`}
             key={`row-${index}`}
+            
           >
-            <div className="w-10 text-center">
+            <div className="w-10 text-center"> 
+              <span className="">{rowLabel}</span>
               {hall.vipRows.includes(rowLabel) && (
                 <span>
-                  {rowLabel}
-                  <span className="block text-xs font-bold text-yellow-400">
+                  <span className="block text-xs font-bold text-amber-800 dark:text-yellow-400">
                     VIP
                   </span>
                 </span>
@@ -42,7 +43,9 @@ export const SeatLayout = ({ hall, selectedSeats, onSeatClick }: Props) => {
               const seatId = `${rowLabel}${columnIndex + 1}`;
               if (hall.removed.includes(seatId)) {
                 return null;
+                
               }
+              
               const hasAisle = hall.aislesAfter.includes(columnIndex + 1);
               const isSelected = selectedSeats.includes(seatId);
 
@@ -50,7 +53,7 @@ export const SeatLayout = ({ hall, selectedSeats, onSeatClick }: Props) => {
                 <div
                   key={`column-${columnIndex}`}
                   className={hasAisle ? "mr-6" : ""}
-                >
+                > 
                   <ChooseSeats
                     seatId={seatId}
                     isSelected={isSelected}
