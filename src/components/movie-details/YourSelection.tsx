@@ -2,13 +2,15 @@ import { Armchair, ArrowRight } from "lucide-react";
 import { HallId } from "@/src/constants/halls";
 import { HALLS } from "@/src/constants/halls";
 import { Button } from "@/components/ui/button";
-
+import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
+import { BookingConfirm } from "./BookingConfirm";
 
 type Props = {
   selectedSeats: string[];
   hall: HallId;
   selectedDate: Date;
   time: string | undefined;
+  movieTitle: string;
 };
 
 export const YourSelection = ({
@@ -16,6 +18,7 @@ export const YourSelection = ({
   hall,
   selectedDate,
   time,
+movieTitle
 }: Props) => {
   const hallInfo = HALLS[hall];
 
@@ -34,7 +37,7 @@ export const YourSelection = ({
   return (
     <div className="text-black dark:bg-[#171717] w-75 h-full border border-[#383838] rounded-3xl p-8 dark:text-white">
       <div className="flex items-center gap-3 text-sm font-semibold">
-        <Armchair size={18}/>
+        <Armchair size={18} />
         Your selection
       </div>
 
@@ -69,17 +72,30 @@ export const YourSelection = ({
           {selectedSeats.length} seats
         </p>
 
-        <p className="text-2xl font-bold">
-          ₮ {totalPrice.toLocaleString()}
-        </p>
+        <p className="text-2xl font-bold">₮ {totalPrice.toLocaleString()}</p>
       </div>
 
-      <Button
-        disabled={selectedSeats.length === 0}
-        className="w-full mt-5 text-sm py-4 px-25 text-white dark:text-black"
-      >
-        Continue <ArrowRight className="ml-2" />
-      </Button>
+      <Dialog>
+        <DialogTrigger>
+          <Button
+            disabled={selectedSeats.length === 0}
+            className="w-full mt-5 text-sm py-4 px-18 text-white dark:text-black"
+          >
+            Continue <ArrowRight className="ml-2" />
+          </Button>
+        </DialogTrigger>
+
+        <DialogContent className="sm:max-w-130 overflow-y-auto">
+          <BookingConfirm
+            selectedSeats={selectedSeats}
+            hall={hall}
+            selectedDate={selectedDate}
+            time={time}
+            totalPrice={totalPrice}
+       movieTitle={movieTitle}
+          />
+        </DialogContent>
+      </Dialog>
 
       <p className="text-center text-muted-foreground mt-5 text-[10px]">
         Seats are reserved when you confirm your booking.

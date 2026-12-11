@@ -29,6 +29,7 @@ export default async function Page({ params }: Props) {
       <BookingSelectors
         time={foundMovie.time}
         hall={foundMovie.hall as HallId}
+         movieTitle={foundMovie.title}
       />
     </>
   );

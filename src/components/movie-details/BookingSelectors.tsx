@@ -12,6 +12,7 @@ import { FindingSeats } from "./FindingSeats";
 export type BookingSelectorProps = {
   time: string | undefined;
   hall: HallId;
+    movieTitle: string;
 };
 
 export const BookingSelectors = (props: BookingSelectorProps) => {
@@ -70,6 +71,8 @@ export const BookingSelectors = (props: BookingSelectorProps) => {
           hall={props.hall}
           selectedDate={selectedDate}
           time={selectedTime}
+            movieTitle={props.movieTitle}
+
         />
       </div>
     </div>

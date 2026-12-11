@@ -34,8 +34,8 @@ export default function PageHeroSection({ movie }: { movie: Movie }) {
           <ArrowLeft className="size-3" /> Back to movies
         </Link>
 
-        <div className="absolute inset-0 flex items-center ">
-          <div className="flex gap-8 items-center ">
+        <div className="absolute inset-0 flex items-center">
+          <div className="flex items-center px-10">
             <img
               src={`https://image.tmdb.org/t/p/w500${movie.poster_path}`}
               alt={movie.title}
