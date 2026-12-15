@@ -30,6 +30,8 @@ export default async function Page({ params }: Props) {
         time={foundMovie.time}
         hall={foundMovie.hall as HallId}
          movieTitle={foundMovie.title}
+         movieId={String(foundMovie.id)}
+         poster_path={foundMovie.poster_path}
       />
     </>
   );

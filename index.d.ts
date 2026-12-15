@@ -26,3 +26,23 @@ type Movie = {
     results: { key: string; type: string; site: string }[];
   };
 };
+
+type Ticket = {
+  ticketId: string;
+  fullName: string;
+  phoneNumber: string;
+  movieTitle: string;
+  date: string;
+  time: string | undefined;
+  hall: string;
+  seats: string[];
+  totalPrice: number;
+  poster_path: string | null;
+};
+
+type Seats = {
+  movieId: string;
+  date: string;
+  time: string | undefined;
+  seats: string[];
+};

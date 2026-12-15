@@ -1,16 +1,19 @@
 "use client";
 
 import { useForm } from "react-hook-form";
+import { useRouter } from "next/navigation";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { bookingSchema, BookingFormValues } from "@/src/schemas/booking-schema";
 import { Button } from "@/components/ui/button";
-
 import {
   DialogHeader,
   DialogTitle,
   DialogDescription,
 } from "@/components/ui/dialog";
 import { Input } from "@base-ui/react";
+import { saveSeats, saveTicket } from "@/src/libs/cloud-storage";
+import { getMovieById } from "@/src/libs/tmdb";
+import { ShieldCheck } from "lucide-react";
 
 type Props = {
   selectedSeats: string[];
@@ -19,6 +22,8 @@ type Props = {
   time: string | undefined;
   totalPrice: number;
   movieTitle: string;
+  movieId: string;
+  poster_path: string | null;
 };
 
 export const BookingConfirm = ({
@@ -28,6 +33,8 @@ export const BookingConfirm = ({
   time,
   totalPrice,
   movieTitle,
+  poster_path,
+  movieId,
 }: Props) => {
   const form = useForm<BookingFormValues>({
     resolver: zodResolver(bookingSchema),
@@ -37,8 +44,13 @@ export const BookingConfirm = ({
     },
   });
 
-  const onSubmit = (data: BookingFormValues) => {
-    console.log({
+  const { push } = useRouter();
+
+  const onSubmit = async (data: BookingFormValues) => {
+    const ticketId = crypto.randomUUID();
+
+    const ticket = {
+      ticketId,
       fullName: data.fullName,
       phoneNumber: data.phoneNumber,
       movieTitle: movieTitle,
@@ -50,9 +62,22 @@ export const BookingConfirm = ({
       }),
       time: time,
       hall: hall,
+      status: "pending",
       seats: selectedSeats,
       totalPrice: totalPrice,
+      poster_path: poster_path,
+    };
+
+    await saveTicket(ticket);
+
+    await saveSeats({
+      movieId: movieId,
+      date: selectedDate.toISOString(),
+      time: time,
+      seats: selectedSeats,
     });
+
+    push(`/ticket/${ticketId}`);
   };
 
   const date = new Intl.DateTimeFormat("en-US", {
@@ -115,9 +140,8 @@ export const BookingConfirm = ({
             Enter your 8-digit phone number.
           </p>
         </div>
-
         <Button type="submit" className="py-3.75 w-full text-sm font-medium">
-          Confirm booking · ₮ {totalPrice.toLocaleString()}
+          <ShieldCheck/> Confirm booking · ₮ {totalPrice.toLocaleString()}
         </Button>
         <p className="text-center text-xs text-muted-foreground">
           Keep your ticket link private. Your QR code is your entry pass.

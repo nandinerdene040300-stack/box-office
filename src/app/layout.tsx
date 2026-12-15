@@ -1,7 +1,7 @@
 import "./globals.css";
 import { ThemeProvider } from "../components/ThemeProvider";
 import { Geist } from "next/font/google";
-import { cn } from "@/lib/utils";
+import { cn } from "@/src/lib/utils";
 import { Header } from "../components/layout/Header";
 import { Footer } from "../components/layout/Footer";
 

@@ -9,7 +9,7 @@ export default function PageHeroSection({ movie }: { movie: Movie }) {
     ?.slice(0, 5)
     .map((actor: any) => actor.name)
     .join(" • ");
-  console.log(movie);
+
   const trailer = movie?.videos?.results?.find(
     (v) => v.type === "Trailer" && v.site === "YouTube",
   );
@@ -20,9 +20,7 @@ export default function PageHeroSection({ movie }: { movie: Movie }) {
         <img
           src={`https://image.tmdb.org/t/p/original${movie.backdrop_path}`}
           alt={movie.title}
-
           className="opacity-25"
-
         />
 
         <div className="absolute inset-0 bg-linear-to-t from-zinc-950 to-transparent" />
@@ -40,39 +38,41 @@ export default function PageHeroSection({ movie }: { movie: Movie }) {
               src={`https://image.tmdb.org/t/p/w500${movie.poster_path}`}
               alt={movie.title}
               className="w-44 rounded-xl shadow-2xl"
-              />
-              </div>
+            />
+          </div>
 
-            <div className="max-w-2xl">
-              <h1 className="text-[60px] font-black">{movie.title}</h1>
+          <div className="max-w-2xl">
+            <h1 className="text-[60px] font-black">{movie.title}</h1>
 
-              <div className="flex gap-5 mt-4 text-xs text-[#D4D4D8]">
-                <span className="flex items-center gap-1">
-                  <Star size={16} />
-                  {movie.vote_average.toFixed(1)}
-                </span>
+            <div className="flex gap-5 mt-4 text-xs text-[#D4D4D8]">
+              <span className="flex items-center gap-1">
+                <Star size={16} />
+                {movie.vote_average.toFixed(1)}
+              </span>
 
-                <span className="flex items-center gap-1">
-                  <Clock size={16} />
-                  {movie.runtime} min
-                </span>
+              <span className="flex items-center gap-1">
+                <Clock size={16} />
+                {movie.runtime} min
+              </span>
 
-                <span>{movie.genres.map((genre) => genre.name).join(" · ")}</span>
-              </div>
-
-              <p className="text-[#D4D4D8] mt-5 leading-7 text-sm">
-                {movie.overview}
-              </p>
-              {actors && (
-                <p className="text-[#9F9FA9] text-xs flex gap-1.5 pt-5 pb-5">
-                  <span className="text-xs font-semibold text-white">Starring</span>
-                  {actors}
-                </p>
-              )}
-              <TrailerDetail videoKey={trailer?.key} title={movie.title} />
+              <span>{movie.genres.map((genre) => genre).join(" · ")}</span>
             </div>
+
+            <p className="text-[#D4D4D8] mt-5 leading-7 text-sm">
+              {movie.overview}
+            </p>
+            {actors && (
+              <p className="text-[#9F9FA9] text-xs flex gap-1.5 pt-5 pb-5">
+                <span className="text-xs font-semibold text-white">
+                  Starring
+                </span>
+                {actors}
+              </p>
+            )}
+            <TrailerDetail videoKey={trailer?.key} title={movie.title} />
           </div>
         </div>
+      </div>
     </div>
   );
 }

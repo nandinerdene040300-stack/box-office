@@ -1,9 +1,9 @@
 import { Armchair, ArrowRight } from "lucide-react";
 import { HallId } from "@/src/constants/halls";
 import { HALLS } from "@/src/constants/halls";
-import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
 import { BookingConfirm } from "./BookingConfirm";
+import { useState } from "react";
 
 type Props = {
   selectedSeats: string[];
@@ -11,6 +11,8 @@ type Props = {
   selectedDate: Date;
   time: string | undefined;
   movieTitle: string;
+  movieId: string;
+  poster_path: string | null;
 };
 
 export const YourSelection = ({
@@ -18,10 +20,13 @@ export const YourSelection = ({
   hall,
   selectedDate,
   time,
-movieTitle
+  movieTitle,
+  movieId,
+  poster_path,
 }: Props) => {
   const hallInfo = HALLS[hall];
-
+  const [error, setError] = useState("");
+  const [open, setOpen] = useState(false);
   const totalPrice = selectedSeats.reduce((total, seat) => {
     const isVip = hallInfo.vipRows.includes(seat[0]);
     return total + (isVip ? 40000 : 20000);
@@ -75,14 +80,20 @@ movieTitle
         <p className="text-2xl font-bold">₮ {totalPrice.toLocaleString()}</p>
       </div>
 
-      <Dialog>
-        <DialogTrigger>
-          <Button
-            disabled={selectedSeats.length === 0}
-            className="w-full mt-5 text-sm py-4 px-18 text-white dark:text-black"
-          >
-            Continue <ArrowRight className="ml-2" />
-          </Button>
+      <Dialog
+        open={open}
+        onOpenChange={(value) => {
+          setOpen(value);
+          if (!value) {
+            setError("");
+          }
+        }}
+      >
+        <DialogTrigger
+          disabled={!time || selectedSeats.length === 0}
+          className="w-full mt-5 text-sm py-2.5 px-18 flex border rounded-xl bg-black text-white dark:bg-white dark:text-black"
+        >
+          Continue <ArrowRight className="ml-2" />
         </DialogTrigger>
 
         <DialogContent className="sm:max-w-130 overflow-y-auto">
@@ -92,7 +103,9 @@ movieTitle
             selectedDate={selectedDate}
             time={time}
             totalPrice={totalPrice}
-       movieTitle={movieTitle}
+            movieTitle={movieTitle}
+            movieId={movieId}
+            poster_path={poster_path}
           />
         </DialogContent>
       </Dialog>

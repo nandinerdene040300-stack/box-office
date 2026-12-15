@@ -12,22 +12,25 @@ import { FindingSeats } from "./FindingSeats";
 export type BookingSelectorProps = {
   time: string | undefined;
   hall: HallId;
-    movieTitle: string;
+  movieTitle: string;
+  movieId: string;
+  poster_path: string | null;
 };
 
 export const BookingSelectors = (props: BookingSelectorProps) => {
   const [selectedDate, setSelectedDate] = useState<Date>(new Date());
   const [selectedTime, setSelectedTime] = useState<string | undefined>();
   const [selectedSeats, setSelectedSeats] = useState<string[]>([]);
-  const [isFinding, setIsFinding] = useState(false)
+  const [isFinding, setIsFinding] = useState(false);
+
   return (
-   <div className="px-10 py-12">
+    <div className="px-10 py-12">
       <DateSelector
         selectedDate={selectedDate}
         onDateChange={(date) => {
           setSelectedDate(date);
           setSelectedTime(undefined);
-          setIsFinding(true)
+          setIsFinding(true);
         }}
       />
 
@@ -35,20 +38,19 @@ export const BookingSelectors = (props: BookingSelectorProps) => {
         time={props.time}
         selectedDate={selectedDate}
         onTimeChange={(time) => {
-          setSelectedTime(time)
-          setIsFinding(true)
+          setSelectedTime(time);
+          setIsFinding(true);
           setTimeout(() => {
-             setIsFinding(false)
+            setIsFinding(false);
           }, 1000);
         }}
-        
       />
 
       <div className="flex items-center gap-8">
         {selectedDate && selectedTime ? (
           isFinding ? (
-          <FindingSeats/> ) : (
-
+            <FindingSeats />
+          ) : (
             <ScreenSeats
               {...props}
               selectedSeats={selectedSeats}
@@ -71,8 +73,9 @@ export const BookingSelectors = (props: BookingSelectorProps) => {
           hall={props.hall}
           selectedDate={selectedDate}
           time={selectedTime}
-            movieTitle={props.movieTitle}
-
+          movieTitle={props.movieTitle}
+          movieId={props.movieId}
+          poster_path={props.poster_path}
         />
       </div>
     </div>
