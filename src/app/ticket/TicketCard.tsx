@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useCallback, useState, useRef } from "react";
@@ -15,16 +14,12 @@ type Props = {
   mode?: "customer" | "staff";
 };
 
-export const TicketCard = ({
-  ticket,
-  phoneTail,
-  mode = "customer",
-}: Props) => {
+export const TicketCard = ({ ticket, phoneTail, mode = "customer" }: Props) => {
   const cardRef = useRef<HTMLDivElement>(null);
 
   const [staffPin, setStaffPin] = useState("");
   const [isCheckedIn, setIsCheckedIn] = useState(
-    ticket.status === "checked-in"
+    ticket.status === "checked-in",
   );
   const [isCheckingIn, setIsCheckingIn] = useState(false);
   const [checkInMessage, setCheckInMessage] = useState("");
@@ -56,10 +51,7 @@ export const TicketCard = ({
     setCheckInMessage("");
 
     try {
-      const result = await checkInTicket(
-        ticket.ticketId,
-        staffPin
-      );
+      const result = await checkInTicket(ticket.ticketId, staffPin);
 
       if (result.success) {
         setIsCheckedIn(true);
@@ -81,9 +73,8 @@ export const TicketCard = ({
 
   return (
     <div ref={cardRef}>
-      <Header/>
+      <Header />
       <div className="mx-auto max-w-sm px-4 py-6 sm:py-8">
-
         {mode === "customer" && (
           <h1 className="mb-5 text-lg font-semibold tracking-tight sm:text-xl">
             Booking confirmed
@@ -119,31 +110,23 @@ export const TicketCard = ({
                 {ticket.movieTitle}
               </h2>
 
-              <p className="text-sm text-muted-foreground">
-                {ticket.date}
-              </p>
+              <p className="text-sm text-muted-foreground">{ticket.date}</p>
             </div>
           </div>
 
           <dl className="flex flex-wrap gap-x-5 gap-y-2 border-t border-border px-4 py-3">
             <div>
-              <div className="text-xs text-muted-foreground">
-                Showtime
-              </div>
+              <div className="text-xs text-muted-foreground">Showtime</div>
               <div>{ticket.time}</div>
             </div>
 
             <div>
-              <div className="text-xs text-muted-foreground">
-                Hall
-              </div>
+              <div className="text-xs text-muted-foreground">Hall</div>
               <div>{ticket.hall}</div>
             </div>
 
             <div>
-              <div className="text-xs text-muted-foreground">
-                Seats
-              </div>
+              <div className="text-xs text-muted-foreground">Seats</div>
 
               <div className="mt-1 flex flex-wrap gap-1.5">
                 {ticket.seats.map((seat) => (
@@ -160,9 +143,7 @@ export const TicketCard = ({
 
           <div className="flex flex-col gap-3 border-t border-dashed border-border bg-muted/50 p-4">
             <div className="min-w-0">
-              <p className="text-xs text-muted-foreground">
-                Ticket holder
-              </p>
+              <p className="text-xs text-muted-foreground">Ticket holder</p>
 
               <p className="wrap-break-word text-base font-semibold">
                 {ticket.fullName}
@@ -188,7 +169,7 @@ export const TicketCard = ({
               <>
                 <div className="flex flex-col items-center border-t border-border pt-3 text-center">
                   <QRCodeSVG
-                    value={`/ticket/${ticket.ticketId}?qr=1`}
+                    value={`${window.location.origin}/ticket/${ticket.ticketId}?qr=1`}
                     size={150}
                     bgColor="#ffffff"
                     fgColor="#000000"
@@ -242,15 +223,11 @@ export const TicketCard = ({
         {mode === "staff" && (
           <div
             className={`mt-8 rounded-2xl border p-5 ${
-              isCheckedIn
-                ? "border-border"
-                : "border-2 border-sky-500"
+              isCheckedIn ? "border-border" : "border-2 border-sky-500"
             }`}
           >
             <div className="flex items-center justify-between gap-3">
-              <h2 className="text-base font-semibold">
-                Staff admission
-              </h2>
+              <h2 className="text-base font-semibold">Staff admission</h2>
 
               <span
                 className={
@@ -259,15 +236,11 @@ export const TicketCard = ({
                     : "text-sm text-muted-foreground"
                 }
               >
-                {isCheckedIn
-                  ? "Checked in"
-                  : "Awaiting check-in"}
+                {isCheckedIn ? "Checked in" : "Awaiting check-in"}
               </span>
             </div>
 
-            <label className="mt-7 block text-base">
-              Staff PIN
-            </label>
+            <label className="mt-7 block text-base">Staff PIN</label>
 
             <div className="mt-2 grid grid-cols-1 gap-3 sm:grid-cols-[1fr_190px]">
               <input
@@ -282,11 +255,7 @@ export const TicketCard = ({
 
               <button
                 onClick={handleCheckIn}
-                disabled={
-                  isCheckedIn ||
-                  isCheckingIn ||
-                  staffPin.length !== 6
-                }
+                disabled={isCheckedIn || isCheckingIn || staffPin.length !== 6}
                 className="h-12 rounded-xl bg-white px-4 font-semibold text-black transition hover:bg-gray-200 disabled:opacity-50"
               >
                 {isCheckedIn
@@ -298,8 +267,7 @@ export const TicketCard = ({
             </div>
 
             <p className="mt-5 text-sm text-muted-foreground">
-              {checkInMessage ||
-                "Checking in admits everyone on this ticket."}
+              {checkInMessage || "Checking in admits everyone on this ticket."}
             </p>
           </div>
         )}
