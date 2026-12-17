@@ -1,24 +1,36 @@
-import { Button } from "@base-ui/react";
 
 type Props = {
   seatId: string;
   isSelected: boolean;
+  isBooked: boolean;
   onClick: () => void;
   isVip: boolean;
 };
 
-export const ChooseSeats = ({ seatId, isSelected, onClick, isVip }: Props) => {
+export const ChooseSeats = ({
+  seatId,
+  isSelected,
+  isBooked,
+  onClick,
+  isVip,
+}: Props) => {
   return (
     <button
       type="button"
       onClick={onClick}
-      className={`size-8 rounded-t-[10px] rounded-b-sm text-[10px] border-b-3 hover:bg-muted-foreground ${
-        isSelected
-          ? "bg-black text-white dark:bg-white border-white dark:text-black"
-          : "bg-[#71717B33] border-[#525252]"
-      } ${isVip ? "bg-amber-500/20 border-amber-600/70 dark:text-amber-200" : "bg-[#71717B33]"}`}
+      disabled={isBooked}
+      className={`size-8 rounded-t-[10px] rounded-b-sm text-[10px] border-b-3 transition
+        ${
+          isBooked
+            ? "cursor-not-allowed border-[#525252] bg-[#252525] text-[#71717B]"
+            : isSelected
+              ? "border-white bg-black text-white dark:bg-white dark:text-black"
+              : isVip
+                ? "border-amber-600/70 bg-amber-500/20 text-amber-200 hover:bg-amber-500/30"
+                : "border-[#525252] bg-[#71717B33] hover:bg-muted-foreground"
+        }`}
     >
-      {seatId.slice(1)}
+      {isBooked ? "×" : seatId.slice(1)}
     </button>
   );
 };

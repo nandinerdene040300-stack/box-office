@@ -5,11 +5,11 @@ import { Lineup } from "../components/home/LineUp";
 
 export default async function page() {
   const movies = await getNowPlayingMovies();
-  console.log(movies);
+
 
   return (
     <div>
-      <Header />
+    <Header/>
       <HeroSection movie={movies[0]} />
       <div>
         <Lineup movies={movies}/>

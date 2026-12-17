@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { DateSelector } from "./DateSelector";
 import { TimeSelector } from "./TimeSelector";
 import { ScreenSeats } from "./seats/ScreenSeats";
@@ -8,6 +8,7 @@ import { HallId } from "@/src/constants/halls";
 import { YourSelection } from "./YourSelection";
 import { Armchair } from "lucide-react";
 import { FindingSeats } from "./FindingSeats";
+import { readSeats } from "@/src/libs/cloud-storage";
 
 export type BookingSelectorProps = {
   time: string | undefined;
@@ -21,7 +22,46 @@ export const BookingSelectors = (props: BookingSelectorProps) => {
   const [selectedDate, setSelectedDate] = useState<Date>(new Date());
   const [selectedTime, setSelectedTime] = useState<string | undefined>();
   const [selectedSeats, setSelectedSeats] = useState<string[]>([]);
+  const [bookedSeats, setBookedSeats] = useState<string[]>([]);
   const [isFinding, setIsFinding] = useState(false);
+
+  useEffect(() => {
+    if (!selectedTime) return;
+
+    let cancelled = false;
+
+    const fetchBookedSeats = async () => {
+      setIsFinding(true);
+      setSelectedSeats([]);
+
+      try {
+        const seats = await readSeats(
+          props.movieId,
+          selectedDate.toISOString(),
+          selectedTime,
+        );
+        if (!cancelled) {
+          setBookedSeats(seats);
+        }
+      } catch (error) {
+        console.error(error);
+
+        if (!cancelled) {
+          setBookedSeats([]);
+        }
+      } finally {
+        if (!cancelled) {
+          setIsFinding(false);
+        }
+      }
+    };
+
+    fetchBookedSeats();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [props.movieId, selectedDate, selectedTime]);
 
   return (
     <div className="px-10 py-12">
@@ -30,6 +70,8 @@ export const BookingSelectors = (props: BookingSelectorProps) => {
         onDateChange={(date) => {
           setSelectedDate(date);
           setSelectedTime(undefined);
+          setSelectedSeats([]);
+          setBookedSeats([]);
           setIsFinding(true);
         }}
       />
@@ -39,10 +81,7 @@ export const BookingSelectors = (props: BookingSelectorProps) => {
         selectedDate={selectedDate}
         onTimeChange={(time) => {
           setSelectedTime(time);
-          setIsFinding(true);
-          setTimeout(() => {
-            setIsFinding(false);
-          }, 1000);
+          setSelectedSeats([]);
         }}
       />
 
@@ -55,6 +94,7 @@ export const BookingSelectors = (props: BookingSelectorProps) => {
               {...props}
               selectedSeats={selectedSeats}
               setSelectedSeats={setSelectedSeats}
+              bookedSeats={bookedSeats}
             />
           )
         ) : (
@@ -68,6 +108,7 @@ export const BookingSelectors = (props: BookingSelectorProps) => {
             </p>
           </div>
         )}
+
         <YourSelection
           selectedSeats={selectedSeats}
           hall={props.hall}

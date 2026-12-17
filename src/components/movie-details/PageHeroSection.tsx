@@ -15,64 +15,61 @@ export default function PageHeroSection({ movie }: { movie: Movie }) {
   );
 
   return (
-    <div className=" bg-[#09090B] text-white px-10">
-      <div className="relative overflow-hidden bg-zinc-950">
-        <img
-          src={`https://image.tmdb.org/t/p/original${movie.backdrop_path}`}
-          alt={movie.title}
-          className="opacity-25"
-        />
-
-        <div className="absolute inset-0 bg-linear-to-t from-zinc-950 to-transparent" />
-
+    <section className="relative overflow-hidden bg-zinc-950 text-white">
+      <img
+        src={`https://image.tmdb.org/t/p/original${movie.backdrop_path}`}
+        alt={movie.title}
+        className="absolute inset-0 size-full object-cover object-center opacity-25"
+      />
+      <div className="absolute inset-0 bg-linear-to-t from-zinc-950 to-transparent" />
+      <div className="relative mx-auto max-w-7xl px-5 py-10 sm:px-8">
         <Link
           href="/"
-          className="absolute top-5 z-10 text-[#9F9FA9] text-xs flex items-center gap-2 hover:text-white"
+          className="mb-8 inline-flex items-center gap-2 text-xs text-zinc-300 hover:text-white"
         >
           <ArrowLeft className="size-3" /> Back to movies
         </Link>
 
-        <div className="absolute inset-0 flex items-center">
-          <div className="flex items-center px-10">
+        <div className="flex items-end gap-6 sm:gap-10">
+          <div className="relative hidden aspect-2/3 w-44 shrink-0 overflow-hidden rounded-xl shadow-2xl sm:block">
             <img
               src={`https://image.tmdb.org/t/p/w500${movie.poster_path}`}
               alt={movie.title}
-              className="w-44 rounded-xl shadow-2xl"
+              className="absolute inset-0 size-full object-cover"
             />
           </div>
+        <div className="max-w-2xl py-3">
+          <span className="inline-flex h-5 w-fit items-center justify-center">{movie.hall}</span>
+          <h1 className="mt-4 text-4xl font-black tracking-tight md:text-6xl text-balance">{movie.title}</h1>
 
-          <div className="max-w-2xl">
-            <h1 className="text-[60px] font-black">{movie.title}</h1>
+          <div className="mt-5 flex flex-wrap items-center gap-3 text-xs text-zinc-300">
+            <span className="flex items-center gap-1">
+              <Star size={16} />
+              {movie.vote_average.toFixed(1)}
+            </span>
 
-            <div className="flex gap-5 mt-4 text-xs text-[#D4D4D8]">
-              <span className="flex items-center gap-1">
-                <Star size={16} />
-                {movie.vote_average.toFixed(1)}
-              </span>
+            <span className="flex items-center gap-1">
+              <Clock size={16} />
+              {movie.runtime} min
+            </span>
 
-              <span className="flex items-center gap-1">
-                <Clock size={16} />
-                {movie.runtime} min
-              </span>
-
-              <span>{movie.genres.map((genre) => genre).join(" · ")}</span>
-            </div>
-
-            <p className="text-[#D4D4D8] mt-5 leading-7 text-sm">
-              {movie.overview}
-            </p>
-            {actors && (
-              <p className="text-[#9F9FA9] text-xs flex gap-1.5 pt-5 pb-5">
-                <span className="text-xs font-semibold text-white">
-                  Starring
-                </span>
-                {actors}
-              </p>
-            )}
-            <TrailerDetail videoKey={trailer?.key} title={movie.title} />
+            <span>{movie.genres.map((genre) => genre).join(" · ")}</span>
           </div>
+
+          <p className="mt-5 text-sm leading-7 text-zinc-300">
+            {movie.overview}
+          </p>
+          {actors && (
+            <p className="text-[#9F9FA9] text-xs flex gap-1.5 pt-5 pb-5">
+              <span className="text-xs font-semibold text-white">Starring</span>
+              {actors}
+            </p>
+          )}
+          <TrailerDetail videoKey={trailer?.key} title={movie.title} />
         </div>
+        </div>
+
       </div>
-    </div>
+    </section>
   );
 }

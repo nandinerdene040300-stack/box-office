@@ -14,7 +14,13 @@ const TicketPage = async ({
   const phoneTail = String(ticket.phoneNumber ?? "").slice(-2);
   const qr = search.qr ?? "";
 
-  return <TicketCard ticket={ticket} phoneTail={phoneTail} />;
+  return (
+  <TicketCard
+    ticket={ticket}
+    phoneTail={phoneTail}
+    mode={qr === "1" ? "staff" : "customer"}
+  />
+);
 };
 
 export default TicketPage;

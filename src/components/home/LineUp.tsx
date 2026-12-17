@@ -14,7 +14,6 @@ type LineupProps = {
 export const Lineup = ({ movies }: LineupProps) => {
   const [hall, setHall] = useState<HallId | "All halls">("All halls");
   const [search, setSearch] = useState("");
-  console.log(hall);
   const visible = movies.filter((movie) => {
     const matchHall= hall === "All halls"
       || movie.hall === hall;
@@ -23,12 +22,12 @@ return matchHall && matchSearch;
   })
   return (
     <section id="lineup" className="mx-auto max-w-7xl scroll-mt-24 py-12 px-10">
-     <div className="flex mb-8 flex-wrap justify-between">
-       <div>
+     <div className="flex flex-wrap justify-between flex-col">
+       <div className="mb-8 flex flex-wrap items-center justify-between gap-6">
         <NowShowing movieCount={visible.length} />
-        <HallFilter value={hall} onChange={setHall} />
-      </div>
         <MovieSearch value={search} onChange={setSearch} />
+      </div>
+        <HallFilter value={hall} onChange={setHall} />
      </div>
       <div className="grid grid-cols-2 gap-6 py-8 sm:grid-cols-3 lg:grid-cols-5">
         {visible.length > 0 ? (visible.map((movie) => (

@@ -38,6 +38,7 @@ type Ticket = {
   seats: string[];
   totalPrice: number;
   poster_path: string | null;
+    status: "pending" | "checked-in";
 };
 
 type Seats = {

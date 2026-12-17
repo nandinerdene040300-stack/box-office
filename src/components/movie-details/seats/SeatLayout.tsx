@@ -1,13 +1,18 @@
 import { ChooseSeats } from "./ChooseSeats";
 
 type Props = {
-
   hall: Hall;
   selectedSeats: string[];
-  onSeatClick:(seatId: string) => void
+  bookedSeats: string[];
+  onSeatClick: (seatId: string) => void;
 };
 
-export const SeatLayout = ({ hall, selectedSeats, onSeatClick }: Props) => {
+export const SeatLayout = ({
+  hall,
+  selectedSeats,
+  bookedSeats,
+  onSeatClick,
+}: Props) => {
   return (
     <div className="space-y-3 dark:bg-[#171717] border dark:border-[#525252] rounded-4xl flex flex-col justify-center items-center gap-3 px-4 py-10">
       <div className="mx-auto mb-10 w-4/5 pt-10">
@@ -27,9 +32,8 @@ export const SeatLayout = ({ hall, selectedSeats, onSeatClick }: Props) => {
               hall.vipRows.includes(rowLabel) ? "bg-[#F59E0B]/15" : ""
             }`}
             key={`row-${index}`}
-            
           >
-            <div className="w-10 text-center"> 
+            <div className="w-10 text-center">
               <span className="">{rowLabel}</span>
               {hall.vipRows.includes(rowLabel) && (
                 <span>
@@ -43,22 +47,27 @@ export const SeatLayout = ({ hall, selectedSeats, onSeatClick }: Props) => {
               const seatId = `${rowLabel}${columnIndex + 1}`;
               if (hall.removed.includes(seatId)) {
                 return null;
-                
               }
-              
+
               const hasAisle = hall.aislesAfter.includes(columnIndex + 1);
               const isSelected = selectedSeats.includes(seatId);
+              const isBooked = bookedSeats.includes(seatId);
+
+              if (isBooked) {
+                console.log("BOOKED SEAT FOUND:", seatId);
+              }
 
               return (
                 <div
                   key={`column-${columnIndex}`}
                   className={hasAisle ? "mr-6" : ""}
-                > 
+                >
                   <ChooseSeats
                     seatId={seatId}
                     isSelected={isSelected}
                     onClick={() => onSeatClick(seatId)}
                     isVip={isVip}
+                    isBooked={isBooked}
                   />
                 </div>
               );

@@ -2,6 +2,7 @@
 
 import { Button } from "@/components/ui/button"; 
 import { HallId, hallIds } from "@/src/constants/halls";
+import { SlidersVertical } from "lucide-react";
 
 
 type HallFilterProps = {
@@ -11,12 +12,10 @@ type HallFilterProps = {
 
 export const HallFilter = ({value, onChange}: HallFilterProps) => {
   return (
-    <div className="">
-      <div className="flex gap-2">
+      <div className="flex flex-wrap items-center gap-2 border-b pb-5">
         {["All halls", ...hallIds].map((hall) => (
           <Button key={hall} variant={value === hall ? "default" : "outline"} onClick={() => onChange(hall as HallId)} className="rounded-xl">{hall === "All halls" ? "All halls" : `Hall ${hall}`}</Button>
         ))}
       </div>
-    </div>
   )
 }

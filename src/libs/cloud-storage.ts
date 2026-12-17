@@ -23,7 +23,12 @@ export const saveSeats = async (seats: Seats) => {
   if (content) {
     parsed = JSON.parse(content).seats;
   }
-
+console.log("SAVING TO BLOB:", {
+  movieId,
+  date,
+  time,
+  seats: [...parsed, ...seats.seats],
+});
   await put(
     `seats/${movieId}-${date}-${time}.json`,
     JSON.stringify({ ...seats, seats: [...parsed, ...seats.seats] }),
@@ -35,7 +40,40 @@ export const saveSeats = async (seats: Seats) => {
   );
 };
 
-export const readSeats = async () => {};
+export const readSeats = async (
+  movieId: string,
+  date: string,
+  time: string,
+) => {
+  console.log("READING FROM BLOB:", {
+  movieId,
+  date,
+  time,
+});
+  try {
+    const storedSeats = await get(
+      `seats/${movieId}-${date}-${time}.json`,
+      {
+        access: "private",
+      },
+    );
+
+    if (!storedSeats) return [];
+
+    const content = await new Response(
+      storedSeats.stream,
+    ).text();
+
+    if (!content) return [];
+
+    const parsed = JSON.parse(content);
+
+    return parsed.seats ?? [];
+  } catch (error) {
+    console.error("Failed to read seats:", error);
+    return [];
+  }
+};
 
 export const readTicket = async (ticketId: string) => {
   const ticketBlob = await get(`tickets/${ticketId}.json`, {

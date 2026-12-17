@@ -49,7 +49,7 @@ export const BookingConfirm = ({
   const onSubmit = async (data: BookingFormValues) => {
     const ticketId = crypto.randomUUID();
 
-    const ticket = {
+    const ticket: Ticket= {
       ticketId,
       fullName: data.fullName,
       phoneNumber: data.phoneNumber,
@@ -69,7 +69,6 @@ export const BookingConfirm = ({
     };
 
     await saveTicket(ticket);
-
     await saveSeats({
       movieId: movieId,
       date: selectedDate.toISOString(),
