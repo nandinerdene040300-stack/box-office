@@ -53,7 +53,7 @@ export default function PageHeroSection({ movie }: { movie: Movie }) {
               {movie.runtime} min
             </span>
 
-            <span>{movie.genres.map((genre) => genre).join(" · ")}</span>
+            <span>{movie.genres.map((genre) => genre.name).join(" · ")}</span>
           </div>
 
           <p className="mt-5 text-sm leading-7 text-zinc-300">

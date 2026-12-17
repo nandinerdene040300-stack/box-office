@@ -43,13 +43,14 @@ export const BookingConfirm = ({
       phoneNumber: "",
     },
   });
+  const isSubmitting = form.formState.isSubmitting;
 
   const { push } = useRouter();
 
   const onSubmit = async (data: BookingFormValues) => {
     const ticketId = crypto.randomUUID();
 
-    const ticket: Ticket= {
+    const ticket: Ticket = {
       ticketId,
       fullName: data.fullName,
       phoneNumber: data.phoneNumber,
@@ -140,7 +141,14 @@ export const BookingConfirm = ({
           </p>
         </div>
         <Button type="submit" className="py-3.75 w-full text-sm font-medium">
-          <ShieldCheck/> Confirm booking · ₮ {totalPrice.toLocaleString()}
+          {isSubmitting ? (
+            "Reserving your seats…"
+          ) : (
+            <>
+              <ShieldCheck size={20} />
+              Confirm booking · ₮ {totalPrice.toLocaleString()}
+            </>
+          )}
         </Button>
         <p className="text-center text-xs text-muted-foreground">
           Keep your ticket link private. Your QR code is your entry pass.

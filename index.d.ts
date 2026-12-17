@@ -9,7 +9,7 @@ type Hall = {
 type Movie = {
   id: number;
   title: string;
-  genres: string[];
+  genres: { name: string }[];
   genre_ids: number[];
   poster_path: string | null;
   backdrop_path: string | null;
@@ -38,7 +38,7 @@ type Ticket = {
   seats: string[];
   totalPrice: number;
   poster_path: string | null;
-    status: "pending" | "checked-in";
+  status: "pending" | "checked-in";
 };
 
 type Seats = {
