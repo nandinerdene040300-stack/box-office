@@ -34,7 +34,9 @@ export const getNowPlayingMovies = async () => {
 
   return movies.results.map((movie, index) => ({
     ...movie,
-    genres: movie.genre_ids.map((genreId) => GENRES[genreId]),
+    genres: movie.genre_ids.map((genreId) => ({
+      name: GENRES[genreId],
+    })),
     ...getSlot(index),
   }));
 };
