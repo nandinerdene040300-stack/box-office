@@ -143,57 +143,61 @@ return (
         >
           {step === "review" ? (
             <>
-              <h2 className="text-2xl font-semibold">
-                Your movie night
-              </h2>
+             
+<>
+  <h2 className="text-xl md:text-2xl font-semibold">
+    Your movie night
+  </h2>
 
-              <div className="mt-10">
-                <div className="flex items-center gap-3 font-semibold">
-                  <Armchair className="text-white" />
-                  Your selection
-                </div>
+  <div className="mt-6 md:mt-10">
+    <div className="flex items-center gap-3 font-semibold text-sm md:text-base">
+      <Armchair className="text-white size-5 md:size-6" />
+      Your selection
+    </div>
 
-                <p className="text-muted-foreground mt-8">
-                  {date} · {time} · Hall {hall}
-                </p>
+    <p className="text-muted-foreground mt-5 md:mt-8 text-xs md:text-sm">
+      {date} · {time} · Hall {hall}
+    </p>
 
-                <div className="flex flex-wrap gap-3 mt-8">
-                  {selectedSeats.map((seat) => {
-                    const isVip = hallInfo.vipRows.includes(seat[0]);
-                    const price = isVip ? 40000 : 20000;
+    <div className="flex flex-wrap gap-2 md:gap-3 mt-5 md:mt-8">
+      {selectedSeats.map((seat) => {
+        const isVip = hallInfo.vipRows.includes(seat[0]);
+        const price = isVip ? 40000 : 20000;
 
-                    return (
-                      <div
-                        key={seat}
-                        className="border border-white rounded-xl px-3 py-3 text-sm"
-                      >
-                        {seat} · ₮ {price.toLocaleString()}
-                      </div>
-                    );
-                  })}
-                </div>
+        return (
+          <div
+            key={seat}
+            className="border border-white rounded-lg md:rounded-xl px-2.5 py-2 md:px-3 md:py-3 text-xs md:text-sm"
+          >
+            {seat} · ₮ {price.toLocaleString()}
+          </div>
+        );
+      })}
+    </div>
 
-                <div className="border-t border-[#383838] mt-8 pt-8 flex justify-between items-center">
-                  <p className="text-muted-foreground">
-                    {selectedSeats.length} seat
-                  </p>
+    <div className="border-t border-[#383838] mt-5 md:mt-8 pt-5 md:pt-8 flex justify-between items-center">
+      <p className="text-muted-foreground text-sm">
+        {selectedSeats.length} seat
+      </p>
 
-                  <p className="text-3xl font-bold">
-                    ₮ {totalPrice.toLocaleString()}
-                  </p>
-                </div>
+      <p className="text-2xl md:text-3xl font-bold">
+        ₮ {totalPrice.toLocaleString()}
+      </p>
+    </div>
 
-                <button
-                  onClick={() => setStep("confirm")}
-                  className="w-full mt-8 rounded-xl bg-white text-black py-4 font-medium"
-                >
-                  Continue <ArrowRight className="inline ml-2" />
-                </button>
+    <button
+      onClick={() => setStep("confirm")}
+      className="w-full mt-5 md:mt-8 rounded-xl bg-white text-black py-3 md:py-4 text-sm md:text-base font-medium"
+    >
+      Continue <ArrowRight className="inline ml-2 size-4 md:size-5" />
+    </button>
 
-                <p className="text-center text-muted-foreground mt-8 text-sm">
-                  Seats are reserved when you confirm your booking.
-                </p>
-              </div>
+    <p className="text-center text-muted-foreground mt-5 md:mt-8 text-xs md:text-sm">
+      Seats are reserved when you confirm your booking.
+    </p>
+  </div>
+</>
+
             </>
           ) : (
             <BookingConfirm
