@@ -3,6 +3,7 @@ import { BookingSelectors } from "@/src/components/movie-details/BookingSelector
 import PageHeroSection from "@/src/components/movie-details/PageHeroSection";
 import { HallId } from "@/src/constants/halls";
 import { getMovieById, getNowPlayingMovies } from "@/src/libs/tmdb";
+import { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 type Props = {
@@ -10,6 +11,21 @@ type Props = {
 };
 
 export const instant = false;
+
+export const generateMetadata = async ({
+  params,
+}: Props): Promise<Metadata> => {
+  const { id } = await params;
+  const movieDetail = await getMovieById(id);
+
+  return {
+    title: movieDetail.title,
+    openGraph: {
+      images: movieDetail.poster_path ? [movieDetail.poster_path] : [],
+      description: movieDetail.overview
+    },
+  };
+};
 
 export default async function Page({ params }: Props) {
   const { id } = await params;
@@ -29,9 +45,9 @@ export default async function Page({ params }: Props) {
       <BookingSelectors
         time={foundMovie.time}
         hall={foundMovie.hall as HallId}
-         movieTitle={foundMovie.title}
-         movieId={String(foundMovie.id)}
-         poster_path={foundMovie.poster_path}
+        movieTitle={foundMovie.title}
+        movieId={String(foundMovie.id)}
+        poster_path={foundMovie.poster_path}
       />
     </>
   );
