@@ -64,7 +64,7 @@ export const BookingSelectors = (props: BookingSelectorProps) => {
   }, [props.movieId, selectedDate, selectedTime]);
 
   return (
-    <div className="w-full min-w-0">
+    <div className="px-10 py-12">
       <DateSelector
         selectedDate={selectedDate}
         onDateChange={(date) => {

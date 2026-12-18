@@ -26,7 +26,7 @@ export const ChooseSeats = ({
             : isSelected
               ? "border-white bg-black text-white dark:bg-white dark:text-black"
               : isVip
-                ? "border-amber-600/70 bg-amber-500/20 text-amber-200 hover:bg-amber-500/30"
+                ? "border-amber-600/70 bg-amber-500/20 text-black dark:text-amber-200 hover:bg-amber-500/30"
                 : "border-[#525252] bg-[#71717B33] hover:bg-muted-foreground"
         }`}
     >

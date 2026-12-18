@@ -12,7 +12,6 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@base-ui/react";
 import { saveSeats, saveTicket } from "@/src/libs/cloud-storage";
-import { getMovieById } from "@/src/libs/tmdb";
 import { ShieldCheck } from "lucide-react";
 
 type Props = {
@@ -121,7 +120,7 @@ export const BookingConfirm = ({
             placeholder="Your full name"
             {...form.register("fullName")}
           />
-          <p className="text-white text-xs">
+          <p className="text-black dark:text-white text-xs">
             {form.formState.errors.fullName?.message}
           </p>
         </div>
@@ -133,7 +132,7 @@ export const BookingConfirm = ({
             placeholder="99112233"
             {...form.register("phoneNumber")}
           />
-          <p className="text-white text-xs">
+          <p className="text-black dark:text-white text-xs">
             {form.formState.errors.phoneNumber?.message}
           </p>
           <p className="text-xs mt-1 text-muted-foreground">
