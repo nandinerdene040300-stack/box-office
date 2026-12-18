@@ -64,7 +64,7 @@ export const BookingSelectors = (props: BookingSelectorProps) => {
   }, [props.movieId, selectedDate, selectedTime]);
 
   return (
-    <div className="px-10 py-12">
+    <div className="px-10 py-12 mx-auto max-w-7xl sm:px-8 lg:pb-12">
       <DateSelector
         selectedDate={selectedDate}
         onDateChange={(date) => {
@@ -85,7 +85,7 @@ export const BookingSelectors = (props: BookingSelectorProps) => {
         }}
       />
 
-      <div className="flex flex-col md:flex-row items-stretch gap-6 md:gap-8 w-full min-w-0">
+      <div className="flex items-center gap-8">
         {selectedDate && selectedTime ? (
           isFinding ? (
             <FindingSeats />

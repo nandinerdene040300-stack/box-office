@@ -14,7 +14,7 @@ export const SeatLayout = ({
   onSeatClick,
 }: Props) => {
   return (
-    <div className="overflow-x-scroll space-y-3 dark:bg-[#171717] border dark:border-[#525252] rounded-4xl flex flex-col justify-center items-center gap-3 px-4 py-10">
+    <div className="space-y-3 dark:bg-[#171717] border dark:border-[#525252] rounded-4xl flex flex-col justify-center items-center gap-3 px-4 py-10">
       <div className="mx-auto mb-10 w-4/5 pt-10 ">
         <div className="h-8 rounded-t-full border-t-2 border-primary/60 bg-linear-to-b from-primary/10 to-transparent">
           <p className="text-center text-xs tracking-widest text-muted-foreground pt-4">
